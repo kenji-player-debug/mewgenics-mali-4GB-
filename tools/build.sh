@@ -52,7 +52,7 @@ fi
 echo "== APK"
 export MEW_LAZY_JIT=$LAZY
 echo "sdk.dir=$SDK" > android/local.properties
-(cd android && sh ./gradlew -q --no-daemon assembleRelease)
+(cd android && sh ./gradlew --no-daemon --stacktrace assembleRelease)
 VER=$(grep -o 'versionName = "[^"]*"' android/app/build.gradle.kts | cut -d'"' -f2)
 mkdir -p out
 if [ "$LAZY" = "1" ]; then
