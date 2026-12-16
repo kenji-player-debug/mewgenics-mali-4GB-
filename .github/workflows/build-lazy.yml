@@ -18,15 +18,16 @@ jobs:
         with:
           targets: aarch64-linux-android
 
-      - name: Set up Android SDK, NDK 27.3.13750724, and CMake 3.31.6
-        uses: android-actions/setup-android@v3
-        with:
-          ndk-version: "27.3.13750724"
-          cmake-version: "3.31.6"
+      - name: Install Android NDK 27.3.13750724 and CMake 3.31.6
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMANAGER=$(find "$SDK_ROOT/cmdline-tools" -name "sdkmanager" -type f | head -n 1)
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "ndk;27.3.13750724" "cmake;3.31.6"
 
       - name: Build Lazy JIT APK
         env:
-          ANDROID_SDK: ${{ env.ANDROID_HOME }}
+          ANDROID_SDK: /usr/local/lib/android/sdk
         run: |
           sh tools/build.sh --lazy
 
