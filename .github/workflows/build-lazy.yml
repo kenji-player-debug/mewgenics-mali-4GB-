@@ -1,0 +1,38 @@
+name: Build Lazy JIT APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-lazy-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Rust and Android target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Set up Android SDK, NDK 27.3.13750724, and CMake 3.31.6
+        uses: android-actions/setup-android@v3
+        with:
+          ndk-version: "27.3.13750724"
+          cmake-version: "3.31.6"
+
+      - name: Build Lazy JIT APK
+        env:
+          ANDROID_SDK: ${{ env.ANDROID_HOME }}
+        run: |
+          sh tools/build.sh --lazy
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: Mewgenics-Android-Lazy-APK
+          path: out/Mewgenics-Android-Lazy-*.apk
+          archive: false
