@@ -29,6 +29,7 @@ jobs:
         env:
           ANDROID_SDK: /usr/local/lib/android/sdk
         run: |
+          mkdir -p work
           sh tools/build.sh --lazy
 
       - name: Upload APK artifact
