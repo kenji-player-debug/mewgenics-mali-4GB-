@@ -180,7 +180,7 @@ static void settings_defaults(const char *path)
 {
     /* values forced on every start; none of them is in the game's settings menu */
     static const char *keys[][2] = {
-        { "texture_scale_big", "0.5" }, { "curve_resolution", "2.5" }, { "soundeffect_cache_size_mb", "64" },
+        { "texture_scale_big", "0.25" }, { "curve_resolution", "1.5" }, { "soundeffect_cache_size_mb", "16" },
         { "antialias", "0" }, { NULL, NULL }
     };
     static char buf[65536], out[66000];
