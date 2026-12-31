@@ -52,6 +52,18 @@ fi
 echo "== APK"
 export MEW_LAZY_JIT=$LAZY
 echo "sdk.dir=$SDK" > android/local.properties
+
+# Prefer JDK 21 if present on the runner so older Gradle/Kotlin parsers do not hit JDK 25.
+for d in /usr/lib/jvm/java-21-* /usr/lib/jvm/temurin-21* /opt/java/openjdk-21* "${JAVA_HOME_21_X64:-}"; do
+  if [ -n "$d" ] && [ -x "$d/bin/java" ]; then
+    export JAVA_HOME="$d"
+    export PATH="$JAVA_HOME/bin:$PATH"
+    break
+  fi
+done
+echo "== Java version for Gradle"
+java -version
+
 (cd android && sh ./gradlew --no-daemon --stacktrace assembleRelease)
 VER=$(grep -o 'versionName = "[^"]*"' android/app/build.gradle.kts | cut -d'"' -f2)
 mkdir -p out
